@@ -1,1 +1,25 @@
-<pre>{{ htmlString }}</pre>
+<section class="timeline-section">
+  <div class="heading-wrap">
+    <h2>আমাদের পথচলা</h2>
+    <p>২০১৫ থেকে আজকের বাউন্ডার্ড ক্লাব সমিতি</p>
+    <span class="heading-line"></span>
+  </div>
+
+  <div class="timeline">
+    <div
+      #timelineItem
+      class="timeline-item"
+      [class.left]="item.side === 'left'"
+      [class.right]="item.side === 'right'"
+      *ngFor="let item of milestones"
+    >
+      <div class="timeline-dot"></div>
+
+      <div class="content-card">
+        <h3>{{ item.year }}</h3>
+        <h4>{{ item.title }}</h4>
+        <p>{{ item.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
